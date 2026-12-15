@@ -342,18 +342,20 @@
       var a = e.target.closest ? e.target.closest("a") : null;
       if (!a) return;
       var href = a.getAttribute("href") || "";
+      var path = window.location.pathname;
+      var onHome = path === "/" || path === "/index.html";
+      if (href === "/" && onHome) href = "/#inicio";
       var idx = href.indexOf("#");
       if (idx === -1) return;
       var before = href.slice(0, idx);
-      var path = window.location.pathname;
-      if (before && before !== path && !(before === "/" && (path === "/" || path === "/index.html"))) return;
+      if (before && before !== path && !(before === "/" && onHome)) return;
       var id = href.slice(idx + 1);
       var target = id ? document.getElementById(id) : null;
       if (!target) return;
       e.preventDefault();
       setMenu(false);
       var offset = nav ? nav.offsetHeight + 16 : 20;
-      var dest = target.getBoundingClientRect().top + (window.scrollY || 0) - offset;
+      var dest = id === "inicio" ? 0 : Math.max(0, target.getBoundingClientRect().top + (window.scrollY || 0) - offset);
       resetSectionReveal(target);
       if (Math.abs(dest - (window.scrollY || 0)) < 4) {
         playSectionReveal(target);
@@ -362,7 +364,7 @@
           playSectionReveal(target);
         }, true);
       }
-      if (history.replaceState) history.replaceState(null, "", "#" + id);
+      if (history.replaceState) history.replaceState(null, "", id === "inicio" ? "/" : "#" + id);
     });
   }
 })();
