@@ -1,0 +1,4 @@
+Contact: mailto:{{EMAIL}}
+Expires: {{EXPIRES}}
+Preferred-Languages: pt, en
+Canonical: {{SITE_URL}}/.well-known/security.txt
