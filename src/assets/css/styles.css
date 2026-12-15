@@ -703,9 +703,5 @@ footer a:hover{color:var(--ink)}
   .cta{padding:16px 12px 20px}
   .cta .box{border-radius:26px;padding:64px 20px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
-}
 @media print{nav.top,.hero .big{display:none}body{background:#fff;color:#000}}
 .pb0{padding-bottom:0}

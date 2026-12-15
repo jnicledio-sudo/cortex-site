@@ -4,7 +4,7 @@
   var root = document.documentElement;
   root.classList.add("js");
 
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduced = false;
 
   /* Menu no telemóvel */
   var nav = document.querySelector("nav.top"), mt = document.getElementById("mt");
